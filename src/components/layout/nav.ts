@@ -10,6 +10,7 @@ export type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Dashboard", icon: "scale" },
   { to: "/matters", label: "Matters", icon: "file" },
+  { to: "/deadlines", label: "Deadlines", icon: "clock" },
   { to: "/drafting", label: "Drafting", icon: "pen" },
   { to: "/library", label: "Library", icon: "library" },
   { to: "/bundles", label: "Bundles", icon: "bundle" },

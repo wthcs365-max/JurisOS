@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { getDashboardData } from "~/lib/server/dashboard";
 import type { DashboardData } from "~/lib/server/dashboard";
 import { AppShell } from "~/components/layout/AppShell";
@@ -111,9 +111,10 @@ function Dashboard() {
               {dueDeadlines.map((d) => {
                 const dL = dueLabel(d.dueAt, now);
                 return (
-                  <li
+                  <Link
                     key={d.id}
-                    className="flex items-center gap-3 px-4 py-3"
+                    to="/deadlines"
+                    className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-slate-50"
                   >
                     <span
                       className={`h-2 w-2 shrink-0 rounded-full ${
@@ -138,7 +139,7 @@ function Dashboard() {
                         })}
                       </p>
                     </div>
-                  </li>
+                  </Link>
                 );
               })}
             </ul>
