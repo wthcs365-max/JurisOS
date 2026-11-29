@@ -159,6 +159,8 @@ model Document {
   docType     DocType  @default(CORRESPONDENCE)
   fileName    String?
   fileUrl     String?
+  content     String? // full text of a document drafted in the AI Drafting Studio
+  templateId  String? // studio template id, e.g. "POC", "NOM"
   version     Int      @default(1)
   uploadedBy  String?  // user id
   createdAt   DateTime @default(now())
