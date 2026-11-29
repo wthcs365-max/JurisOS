@@ -130,6 +130,22 @@ async function main() {
       closedAt: daysFromNow(-90),
     },
   });
+  // Labour / CCMA matter — exercises the Deadline Engine's labour rules.
+  const mahlangu = await prisma.matter.create({
+    data: {
+      matterNumber: "JUR-2026-021",
+      title: "Mahlangu v Fresh Foods (Pty) Ltd",
+      description:
+        "Unfair dismissal dispute — CCMA conciliation and referral (LRA s191).",
+      caseNumber: "CCMA GP2026/3321",
+      court: "CCMA — Johannesburg",
+      caseType: "Labour — Unfair Dismissal",
+      budget: 60_000,
+      status: "ACTIVE",
+      firmId: firm.id,
+      openedAt: daysFromNow(-6),
+    },
+  });
 
   // ── Parties ─────────────────────────────────────────────────────────────────
   await prisma.party.createMany({
@@ -143,6 +159,8 @@ async function main() {
       { matterId: petersen.id, name: "Gugu Sithole", role: "THIRD_PARTY", phone: "+27 83 550 1027" },
       { matterId: ndlovu.id, name: "Sipho Ndlovu", role: "APPLICANT", isClient: true, email: "sipho.ndlovu@gmail.com" },
       { matterId: ndlovu.id, name: "City of Johannesburg", role: "RESPONDENT" },
+      { matterId: mahlangu.id, name: "Bongani Mahlangu", role: "APPLICANT", isClient: true, email: "b.mahlangu@mweb.co.za", phone: "+27 79 331 8841" },
+      { matterId: mahlangu.id, name: "Fresh Foods (Pty) Ltd", role: "RESPONDENT" },
     ],
   });
 
@@ -186,6 +204,10 @@ async function main() {
       // Ndlovu (closed) — everything done
       { matterId: ndlovu.id, title: "File record of review", rule: "HCR 53 — record within 60 days", dueAt: daysFromNow(-500), status: "DONE", completedAt: daysFromNow(-495) },
       { matterId: ndlovu.id, title: "Lodge heads of argument", rule: "HCR 53(5)", dueAt: daysFromNow(-480), status: "DONE", completedAt: daysFromNow(-478) },
+      // Mahlangu (CCMA) — labour deadlines
+      { matterId: mahlangu.id, title: "Refer dismissal dispute to CCMA", rule: "LRA s191(1)(b)(i) — 30 days from dismissal", dueAt: daysFromNow(4), status: "OPEN" },
+      { matterId: mahlangu.id, title: "CCMA conciliation hearing", rule: "LRA s135(1) — within 30 days of referral", dueAt: daysFromNow(9), status: "OPEN" },
+      { matterId: mahlangu.id, title: "Refer to arbitration after certificate", rule: "LRA s191(5) — 90 days after certificate", dueAt: daysFromNow(26), status: "OPEN" },
     ],
   });
 
